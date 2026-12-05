@@ -191,6 +191,7 @@ launchctl unsetenv MTL_HUD_ENABLED
 ---
 
 macOS 27.3 Beta 2 Changes: https://www.reddit.com/r/MacOSBeta/comments/1xy8ni9/heres_how_to_disable_all_new_full_disk_access/
+
 macOS Tahoe Window Styling: https://www.reddit.com/r/MacOS/comments/1umxndl/i_built_an_app_to_modify_macos_windows_and_bring/
 
 ## Parallels Flags:
@@ -257,21 +258,36 @@ https://github.com/falchion10/macOS-Jailbreak
 
 ## Login Items & Extensions
 https://support.apple.com/en-au/guide/deployment/depdca572563/web
-sfltool resetbtm - Removes "Open at Login" items, resets "Extensions"
+
+```sfltool resetbtm``` - Removes "Open at Login" items, resets "Extensions"
+
 Probably not worth using unless something major happens to the install. Definetely not worth it to remove a single entry from "Background App Activity".
 
 ## Resolution Numbers:
 
 Base macOS Res: 3456x2234
+
 Base More Space: 4112x2658
+
 Base 16:10 Res: 4112x2570
 
 3840x2400
+
 2560x1600
+
 1920x1200
 
+
 Disable XProtect and MRT 
+```
 sudo mv /Library/Apple/System/Library/CoreServices/MRT.app /Library/Apple/System/Library/CoreServices/MRT.app.backup
+```
+```
 sudo mv /Library/Apple/System/Library/CoreServices/XProtect.app /Library/Apple/System/Library/CoreServices/XProtect.app.backup
+```
+```
 sudo mv /Library/Apple/System/Library/CoreServices/XProtect.bundle /Library/Apple/System/Library/CoreServices/XProtect.bundle.backup
+```
+```
 sudo mv /System/Library/PrivateFrameworks/XprotectFramework.framework /System/Library/PrivateFrameworks/XprotectFramework.framework.backup
+```
