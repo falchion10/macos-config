@@ -31,7 +31,7 @@ Faster Dock Hiding:
 defaults write com.apple.dock autohide-delay -float 0 && defaults write com.apple.dock autohide-time-modifier -int 0 && killall Dock
 ```
 
-Undo Faster Dock Hiding:
+Revert:
 ```
 defaults write com.apple.dock autohide-delay -float 0.5 && defaults write com.apple.dock autohide-time-modifier -int 0.5 && killall Dock
 ```
@@ -43,7 +43,7 @@ Disk Warning Disable:
 sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist DADisableEjectNotification -bool true && sudo pkill diskarbitrationd
 ```
 
-Undo Disk Warning Enable:
+Revert:
 ```
 sudo defaults delete /Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist DADisableEjectNotification && sudo pkill diskarbitrationd
 ```
@@ -55,19 +55,19 @@ Show Hidden Files Always:
 defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder
 ```
 
-Undo Show Hidden Files Always:
+Revert:
 ```
 defaults delete com.apple.finder AppleShowAllFiles && killall Finder
 ```
 
 ---
 
-Disable Transparency Indicator Live Activity (27.3b3+):
+Disable Transparency Indicator Live Activity (macOS 27.3b3+):
 ```
 defaults write com.apple.liveactivitiesd AppAuthorizationRecords -dict-add com.apple.accessibility.AXVisualSupportAgent -int 0
 ```
 
-Undo Disable Transparency Indicator Live Activity: 
+Revert: 
 ```
 defaults export com.apple.liveactivitiesd - | plutil -remove 'AppAuthorizationRecords.com\.apple\.accessibility\.AXVisualSupportAgent' -o - - | defaults import com.apple.liveactivitiesd -
 ```
@@ -75,12 +75,12 @@ Source Post: https://x.com/itspdfu/status/2127961408776122868
 
 ---
 
-Disable Transparency Indicator Menu Bar (27.3b3+): 
+Disable Transparency Indicator Menu Bar (macOS 27.3b3+): 
 ```
 defaults -currentHost write com.apple.accessibility.AXVisualSupportAgent "NSStatusItem VisibleCC Item-0" -bool false
 ```
 
-Undo Transparency Indicator Live Menu Bar: 
+Revert: 
 ```
 defaults -currentHost delete com.apple.accessibility.AXVisualSupportAgent "NSStatusItem VisibleCC Item-0"
 ```
@@ -88,7 +88,7 @@ Source Post: https://x.com/itspdfu/status/2127961408776122868
 
 ---
 
-Swap to Graph from EWS (27.3b2+): https://www.reddit.com/r/MacOSBeta/comments/1xyv54i/macos_273_beta_2_you_can_now_migrate_existing/
+Swap to Graph from EWS (macOS 27.3b2+): https://www.reddit.com/r/MacOSBeta/comments/1xyv54i/macos_273_beta_2_you_can_now_migrate_existing/
 
 ---
 
@@ -100,7 +100,7 @@ sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools LightweightUI_macOS -dict Enabled -bool false
 ```
 
-Stock:
+Revert:
 ```
 sudo rm -rf /Library/Preferences/FeatureFlags
 ```
@@ -120,14 +120,14 @@ done
 defaults write -g NSAppleMenuAllowedItems -array "${args[@]}"
 ```
 
-Stock:
+Revert:
 ```
 defaults delete -g NSAppleMenuAllowedItems
 ```
 
 ---
 
-Remove macOS 27.2b1+ Mail Siri formatting bar:
+Remove Mail Siri formatting bar (macOS 27.2b1+):
 ```
 sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 ```
@@ -135,7 +135,7 @@ sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools FormattingBar_macOS -dict Enabled -bool false
 ```
 
-Stock:
+Revert:
 ```
 sudo rm -rf /Library/Preferences/FeatureFlags
 ```
@@ -147,7 +147,7 @@ Key Repeat Enabled:
 defaults write -g ApplePressAndHoldEnabled -bool false
 ```
 
-Key Repeat Default:
+Revert:
 ```
 defaults delete -g ApplePressAndHoldEnabled
 ```
@@ -159,7 +159,7 @@ Notification for Crash Reports:
 defaults write com.apple.CrashReporter UseUNC 1
 ```
 
-Disable Notification (Stock):
+Revert:
 ```
 defaults delete com.apple.CrashReporter UseUNC
 ```
@@ -171,7 +171,7 @@ Disable Font Smoothing:
 defaults -currentHost write -g AppleFontSmoothing -int 0
 ```
 
-Undo the change:
+Revert:
 ```
 defaults -currentHost delete -g AppleFontSmoothing
 ```
@@ -183,7 +183,7 @@ Enable Metal HUD:
 launchctl setenv MTL_HUD_ENABLED 1
 ```
 
-Undo Metal HUD:
+Revert:
 ```
 launchctl unsetenv MTL_HUD_ENABLED
 ```
@@ -203,7 +203,7 @@ vm.efi.secureboot=0
 video.hw_pointer=0
 ```
 
-## Folders to check when reducing System Data: (Please don't do this lol)
+## Folders to check when reducing System Data: (Please don't do this)
 ```
 sudo rm -rf ~/Libary/Caches
 ```
@@ -230,6 +230,7 @@ https://youtu.be/TSOQLyqEL8U?si=eLZE1w0z9I452DG6
 # Development Kernel Stuff:
 
 https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit
+
 https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html?m=1
 
 ```
