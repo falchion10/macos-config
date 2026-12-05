@@ -270,20 +270,37 @@ https://support.apple.com/en-au/guide/deployment/depdca572563/web
 
 Probably not worth using unless something major happens to the install. Definetely not worth it to remove a single entry from "Background App Activity".
 
-## Resolution Numbers:
+## Resolution Numbers (16-inch PROLED):
 
-Base macOS Res: 3456x2234
+### Base macOS Res:
+```
+3472×2266
+```
 
-Base More Space: 4112x2658
+### Base More Space:
+```
+4128×2694
+```
 
-Base 16:10 Res: 4112x2570
+### More Space 16:10:
+```
+4128×2580
+```
 
+### 4K+:
+```
 3840x2400
+```
 
+### 1440p+:
+```
 2560x1600
+```
 
+### 1080p+:
+```
 1920x1200
-
+```
 
 ## Disable XProtect and MRT 
 ```
