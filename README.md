@@ -11,7 +11,7 @@ csrutil authenticated-root disable
 
 Disable Gatekeeper:
 ```
-sudo spctl --master-disable (only works on Sonoma and below)
+sudo spctl --master-disable
 ```
 
 Bootargs:
