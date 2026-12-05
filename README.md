@@ -1,22 +1,22 @@
 # Disable Various System Restrictions
-Disable SIP:
+### Disable SIP:
 ```
 csrutil disable
 ```
 
-Disable SSV:
+### Disable SSV:
 ```
 csrutil authenticated-root disable
 ```
 
-Disable Gatekeeper:
+### Disable Gatekeeper:
 ```
 sudo spctl --master-disable
 ```
 
-Bootargs:
+### Bootargs:
 ```
-sudo nvram boot-args="-v -arm64e_preview_abi amfi_get_out_of_my_way=1 ipc_control_port_options=0"
+sudo nvram boot-args="-v"
 ```
 
 Permissive security, disable kernel kext signing, disable ktrr, disable boot arg restrictions, disable ssv, allow remote mdm:
@@ -26,48 +26,48 @@ bputil -nkcasm
 
 # Essential Defaults
 
-Faster Dock Hiding:
+### Faster Dock Hiding:
 ```
 defaults write com.apple.dock autohide-delay -float 0 && defaults write com.apple.dock autohide-time-modifier -int 0 && killall Dock
 ```
 
-Revert:
+### Revert:
 ```
 defaults delete com.apple.dock autohide-delay && defaults delete com.apple.dock autohide-time-modifier && killall Dock
 ```
 
 ---
 
-Disk Warning Disable:
+### Disk Warning Disable:
 ```
 sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist DADisableEjectNotification -bool true && sudo pkill diskarbitrationd
 ```
 
-Revert:
+### Revert:
 ```
 sudo defaults delete /Library/Preferences/SystemConfiguration/com.apple.DiskArbitration.diskarbitrationd.plist DADisableEjectNotification && sudo pkill diskarbitrationd
 ```
 
 ---
 
-Show Hidden Files Always:
+### Show Hidden Files Always:
 ```
 defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder
 ```
 
-Revert:
+### Revert:
 ```
 defaults delete com.apple.finder AppleShowAllFiles && killall Finder
 ```
 
 ---
 
-Disable Transparency Indicator Live Activity (macOS 27.3b3+):
+### Disable Transparency Indicator Live Activity (macOS 27.3b3+):
 ```
 defaults write com.apple.liveactivitiesd AppAuthorizationRecords -dict-add com.apple.accessibility.AXVisualSupportAgent -int 0
 ```
 
-Revert: 
+### Revert: 
 ```
 defaults export com.apple.liveactivitiesd - | plutil -remove 'AppAuthorizationRecords.com\.apple\.accessibility\.AXVisualSupportAgent' -o - - | defaults import com.apple.liveactivitiesd -
 ```
@@ -75,12 +75,12 @@ Source Post: https://x.com/itspdfu/status/2127961408776122868
 
 ---
 
-Disable Transparency Indicator Menu Bar (macOS 27.3b3+): 
+### Disable Transparency Indicator Menu Bar (macOS 27.3b3+): 
 ```
 defaults -currentHost write com.apple.accessibility.AXVisualSupportAgent "NSStatusItem VisibleCC Item-0" -bool false
 ```
 
-Revert: 
+### Revert: 
 ```
 defaults -currentHost delete com.apple.accessibility.AXVisualSupportAgent "NSStatusItem VisibleCC Item-0"
 ```
@@ -88,11 +88,7 @@ Source Post: https://x.com/itspdfu/status/2127961408776122868
 
 ---
 
-Swap to Graph from EWS (macOS 27.3b2+): https://www.reddit.com/r/MacOSBeta/comments/1xyv54i/macos_273_beta_2_you_can_now_migrate_existing/
-
----
-
-Remove macOS 27 Siri bubble when typing:
+### Remove macOS 27 Siri bubble when typing:
 ```
 sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 ```
@@ -100,7 +96,7 @@ sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools LightweightUI_macOS -dict Enabled -bool false
 ```
 
-Revert:
+### Revert:
 ```
 sudo defaults delete /Library/Preferences/FeatureFlags/Domain/WritingTools LightweightUI_macOS
 ```
@@ -111,7 +107,7 @@ sudo rm -rf /Library/Preferences/FeatureFlags
 
 ---
 
-Remove macOS 27 "Ask Siri" context menu:
+### Remove macOS 27 "Ask Siri" context menu:
 ```
 codes=(soft apwn exit loca lock logo rlgo rcnt rrst rest rsdn shut slep spro syss)
 args=(-int 0)
@@ -124,14 +120,14 @@ done
 defaults write -g NSAppleMenuAllowedItems -array "${args[@]}"
 ```
 
-Revert:
+### Revert:
 ```
 defaults delete -g NSAppleMenuAllowedItems
 ```
 
 ---
 
-Remove Mail Siri formatting bar (macOS 27.2b1+):
+### Remove Mail Siri formatting bar (macOS 27.2b1+):
 ```
 sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 ```
@@ -139,7 +135,7 @@ sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools FormattingBar_macOS -dict Enabled -bool false
 ```
 
-Revert:
+### Revert:
 ```
 sudo defaults delete /Library/Preferences/FeatureFlags/Domain/WritingTools FormattingBar_macOS
 
@@ -149,55 +145,57 @@ Or delete the entire folder:
 sudo rm -rf /Library/Preferences/FeatureFlags
 ```
 
----
+# Other Defaults
 
-Key Repeat Enabled:
+### Key Repeat Enabled:
 ```
 defaults write -g ApplePressAndHoldEnabled -bool false
 ```
 
-Revert:
+### Revert:
 ```
 defaults delete -g ApplePressAndHoldEnabled
 ```
 
 ---
 
-Notification for Crash Reports:
+### Notification for Crash Reports:
 ```
 defaults write com.apple.CrashReporter UseUNC 1
 ```
 
-Revert:
+### Revert:
 ```
 defaults delete com.apple.CrashReporter UseUNC
 ```
 
 ---
 
-Disable Font Smoothing:
+### Disable Font Smoothing:
 ```
 defaults -currentHost write -g AppleFontSmoothing -int 0
 ```
 
-Revert:
+### Revert:
 ```
 defaults -currentHost delete -g AppleFontSmoothing
 ```
 
 ---
 
-Enable Metal HUD:
+### Enable Metal HUD:
 ```
 launchctl setenv MTL_HUD_ENABLED 1
 ```
 
-Revert:
+### Revert:
 ```
 launchctl unsetenv MTL_HUD_ENABLED
 ```
 
 ---
+
+Swap to Graph from EWS (macOS 27.3b2+): https://www.reddit.com/r/MacOSBeta/comments/1xyv54i/macos_273_beta_2_you_can_now_migrate_existing/
 
 macOS 27.3 Beta 2 Changes: https://www.reddit.com/r/MacOSBeta/comments/1xy8ni9/heres_how_to_disable_all_new_full_disk_access/
 
@@ -229,14 +227,14 @@ sudo rm -rf /Libary/Logs/*
 sudo rm -rf /private/var/db/uuidtext/*
 ```
 
-Custom Screen Saver:
+## Custom Screen Saver:
 ```
 /Library/Application Support/com.apple.idleassetsd/Customer/4KSDR240FPS
 ```
 
 https://youtu.be/TSOQLyqEL8U?si=eLZE1w0z9I452DG6
 
-# Development Kernel Stuff:
+## Development Kernel Stuff:
 
 https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit
 
@@ -257,7 +255,7 @@ $(kmutil inspect -V release --no-header | awk '{print " -b "$1; }')
 /System/Library/PrivateFrameworks/LoginUIKit.framework/Versions/A/Resources/Assets.car
 ```
 
-# macOS Jailbreak Guide:
+## macOS Jailbreak Guide:
 
 https://github.com/falchion10/macOS-Jailbreak
 
@@ -288,7 +286,7 @@ Base 16:10 Res: 4112x2570
 1920x1200
 
 
-Disable XProtect and MRT 
+## Disable XProtect and MRT 
 ```
 sudo mv /Library/Apple/System/Library/CoreServices/MRT.app /Library/Apple/System/Library/CoreServices/MRT.app.backup
 ```
