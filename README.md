@@ -102,6 +102,10 @@ sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools Lightw
 
 Revert:
 ```
+sudo defaults delete /Library/Preferences/FeatureFlags/Domain/WritingTools LightweightUI_macOS
+```
+Or delete the entire folder:
+```
 sudo rm -rf /Library/Preferences/FeatureFlags
 ```
 
@@ -136,6 +140,11 @@ sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools Format
 ```
 
 Revert:
+```
+sudo defaults delete /Library/Preferences/FeatureFlags/Domain/WritingTools FormattingBar_macOS
+
+```
+Or delete the entire folder:
 ```
 sudo rm -rf /Library/Preferences/FeatureFlags
 ```
