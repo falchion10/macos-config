@@ -116,7 +116,7 @@ Remove macOS 27 "Ask Siri" context menu:
 codes=(soft apwn exit loca lock logo rlgo rcnt rrst rest rsdn shut slep spro syss)
 args=(-int 0)
 
-for code in $codes; do
+for code in "${codes[@]}"; do
   hex=$(printf %s "$code" | xxd -p -u)
   args+=(-int "$((16#$hex))")
 done
