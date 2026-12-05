@@ -95,6 +95,7 @@ sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 ```
 sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools LightweightUI_macOS -dict Enabled -bool false
 ```
+Source Post: https://www.reddit.com/r/MacOSBeta/comments/1vzvb9q/heres_how_to_disable_siris_new_floating_button
 
 ### Revert:
 ```
@@ -119,6 +120,7 @@ done
 
 defaults write -g NSAppleMenuAllowedItems -array "${args[@]}"
 ```
+Source Post: https://www.reddit.com/r/MacOS/comments/1wgyc9q/tired_of_seeing_ask_siri_on_every_context_menu
 
 ### Revert:
 ```
@@ -134,6 +136,7 @@ sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 ```
 sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools FormattingBar_macOS -dict Enabled -bool false
 ```
+Source Post: https://www.reddit.com/r/MacOSBeta/comments/1v0zf7v/apple_working_on_redesigned_formatting_bar_for
 
 ### Revert:
 ```
@@ -196,11 +199,11 @@ launchctl unsetenv MTL_HUD_ENABLED
 
 Other Defaults: https://macos-defaults.com/dock/autohide-delay.html
 
-Swap to Graph from EWS (macOS 27.3b2+): https://www.reddit.com/r/MacOSBeta/comments/1xyv54i/macos_273_beta_2_you_can_now_migrate_existing/
+Swap to Graph from EWS (macOS 27.3b2+): https://www.reddit.com/r/MacOSBeta/comments/1xyv54i/macos_273_beta_2_you_can_now_migrate_existing
 
-macOS 27.3 Beta 2 Changes: https://www.reddit.com/r/MacOSBeta/comments/1xy8ni9/heres_how_to_disable_all_new_full_disk_access/
+macOS 27.3 Beta 2 Changes: https://www.reddit.com/r/MacOSBeta/comments/1xy8ni9/heres_how_to_disable_all_new_full_disk_access
 
-macOS Tahoe Window Styling: https://www.reddit.com/r/MacOS/comments/1umxndl/i_built_an_app_to_modify_macos_windows_and_bring/
+macOS Tahoe Window Styling: https://www.reddit.com/r/MacOS/comments/1umxndl/i_built_an_app_to_modify_macos_windows_and_bring
 
 ## Parallels Flags:
 ```
@@ -239,7 +242,7 @@ https://youtu.be/TSOQLyqEL8U?si=eLZE1w0z9I452DG6
 
 https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit
 
-https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html?m=1
+https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html
 
 ```
 kmutil create -a arm64e -z -V development -n boot \
