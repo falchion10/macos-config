@@ -194,6 +194,8 @@ launchctl unsetenv MTL_HUD_ENABLED
 
 ---
 
+Other Defaults: https://macos-defaults.com/dock/autohide-delay.html
+
 Swap to Graph from EWS (macOS 27.3b2+): https://www.reddit.com/r/MacOSBeta/comments/1xyv54i/macos_273_beta_2_you_can_now_migrate_existing/
 
 macOS 27.3 Beta 2 Changes: https://www.reddit.com/r/MacOSBeta/comments/1xy8ni9/heres_how_to_disable_all_new_full_disk_access/
