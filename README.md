@@ -71,7 +71,7 @@ defaults write com.apple.liveactivitiesd AppAuthorizationRecords -dict-add com.a
 ```
 defaults export com.apple.liveactivitiesd - | plutil -remove 'AppAuthorizationRecords.com\.apple\.accessibility\.AXVisualSupportAgent' -o - - | defaults import com.apple.liveactivitiesd -
 ```
-Source Post: https://x.com/itspdfu/status/2127961408776122868
+Source: https://x.com/itspdfu/status/2127961408776122868
 
 ---
 
@@ -84,7 +84,7 @@ defaults -currentHost write com.apple.accessibility.AXVisualSupportAgent "NSStat
 ```
 defaults -currentHost delete com.apple.accessibility.AXVisualSupportAgent "NSStatusItem VisibleCC Item-0"
 ```
-Source Post: https://x.com/itspdfu/status/2127961408776122868
+Source: https://x.com/itspdfu/status/2127961408776122868
 
 ---
 
@@ -95,7 +95,7 @@ sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 ```
 sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools LightweightUI_macOS -dict Enabled -bool false
 ```
-Source Post: https://www.reddit.com/r/MacOSBeta/comments/1vzvb9q/heres_how_to_disable_siris_new_floating_button
+Source: https://www.reddit.com/r/MacOSBeta/comments/1vzvb9q/heres_how_to_disable_siris_new_floating_button
 
 ### Revert:
 ```
@@ -120,7 +120,7 @@ done
 
 defaults write -g NSAppleMenuAllowedItems -array "${args[@]}"
 ```
-Source Post: https://www.reddit.com/r/MacOS/comments/1wgyc9q/tired_of_seeing_ask_siri_on_every_context_menu
+Source: https://www.reddit.com/r/MacOS/comments/1wgyc9q/tired_of_seeing_ask_siri_on_every_context_menu
 
 ### Revert:
 ```
@@ -136,7 +136,7 @@ sudo mkdir -p /Library/Preferences/FeatureFlags/Domain
 ```
 sudo defaults write /Library/Preferences/FeatureFlags/Domain/WritingTools FormattingBar_macOS -dict Enabled -bool false
 ```
-Source Post: https://www.reddit.com/r/MacOSBeta/comments/1v0zf7v/apple_working_on_redesigned_formatting_bar_for
+Source: https://www.reddit.com/r/MacOSBeta/comments/1v0zf7v/apple_working_on_redesigned_formatting_bar_for
 
 ### Revert:
 ```
