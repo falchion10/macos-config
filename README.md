@@ -75,7 +75,7 @@ Source: https://x.com/itspdfu/status/2127961408776122868
 
 ---
 
-### Disable Transparency Indicator Menu Bar (macOS 27.3b3+): 
+### Disable Transparency Indicator Menu Bar (macOS 27.3b3-): 
 ```
 defaults -currentHost write com.apple.accessibility.AXVisualSupportAgent "NSStatusItem VisibleCC Item-0" -bool false
 ```
