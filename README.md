@@ -86,6 +86,16 @@ defaults -currentHost delete com.apple.accessibility.AXVisualSupportAgent "NSSta
 ```
 Source: https://x.com/itspdfu/status/2127961408776122868
 
+### Disable Transparency Indicator Menu Bar (macOS 27.3 RC+) (SIP off Required): 
+```
+sudo launchctl disable gui/$(id -u)/com.apple.accessibility.AXVisualSupportAgent
+```
+
+### Revert: 
+```
+sudo launchctl enable gui/$(id -u)/com.apple.accessibility.AXVisualSupportAgent
+```
+
 ---
 
 ### Remove macOS 27 Siri bubble when typing:
